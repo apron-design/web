@@ -73,6 +73,7 @@ export function PageHeader({ backgrounded }: PageHeaderProps) {
     { href: '/usage', label: '最佳实践' },
     { href: '/react', label: 'React' },
     { href: '/vue-next', label: 'Vue3' },
+    { href: '/flutter', label: 'Flutter' },
     { href: '/miniprogram', label: '微信小程序' }
   ];
 

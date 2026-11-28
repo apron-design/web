@@ -325,26 +325,28 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       
       // 注册所有 Code Apron Vue 组件
       if (CodeApronVue) {
-        Object.keys(CodeApronVue).forEach(key => {
-          const component = (CodeApronVue as any)[key];
+        Object.keys(CodeApronVue)
+          .filter(key => key !== 'default' && key !== '__esModule')
+          .forEach(key => {
+            const component = (CodeApronVue as any)[key];
           
-          // 注册驼峰命名的组件
-          app.component(key, component);
-          registeredComponents.push(key);
+            // 注册驼峰命名的组件
+            app.component(key, component);
+            registeredComponents.push(key);
           
-          // 同时注册短横线命名的组件
-          const kebabName = key.replace(/([A-Z])/g, (match, p1, offset) => {
-            return (offset > 0 ? '-' : '') + p1.toLowerCase();
+            // 同时注册短横线命名的组件
+            const kebabName = key.replace(/([A-Z])/g, (match, p1, offset) => {
+              return (offset > 0 ? '-' : '') + p1.toLowerCase();
+            });
+            app.component(kebabName, component);
+            registeredComponents.push(kebabName);
+          
+            // 为 Barcode 组件添加 ad-barcode 别名（文档中使用的名称）
+            if (key === 'Barcode') {
+              app.component('ad-barcode', component);
+              registeredComponents.push('ad-barcode');
+            }
           });
-          app.component(kebabName, component);
-          registeredComponents.push(kebabName);
-          
-          // 为 Barcode 组件添加 ad-barcode 别名（文档中使用的名称）
-          if (key === 'Barcode') {
-            app.component('ad-barcode', component);
-            registeredComponents.push('ad-barcode');
-          }
-        });
       }
       
       // 检查 popover 和 popconfirm 是否已注册
