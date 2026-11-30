@@ -74,6 +74,7 @@ export function PageFooter() {
                 <div className="footer-content">
                   <Link href="/react">React</Link>
                   <Link href="/vue-next">Vue3</Link>
+                  <Link href="/flutter">Flutter</Link>
                   <Link href="/miniprogram">微信小程序</Link>
                   <Link href="https://mitkimi.github.io/apron-react-bits/">Apron React Bits</Link>
                 </div>

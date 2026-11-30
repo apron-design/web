@@ -11,6 +11,7 @@ import xml from 'highlight.js/lib/languages/xml';
 import css from 'highlight.js/lib/languages/css';
 import bash from 'highlight.js/lib/languages/bash';
 import json from 'highlight.js/lib/languages/json';
+import dart from 'highlight.js/lib/languages/dart';
 import { FloatingToc } from '@/components/FloatingToc';
 import { DemoBlock } from '@/components/DemoBlock';
 import './MarkdownRenderer.scss';
@@ -29,6 +30,7 @@ hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('shell', bash); // Add shell support
 hljs.registerLanguage('sh', bash);    // Add sh support
 hljs.registerLanguage('json', json);
+hljs.registerLanguage('dart', dart);
 
 // Helper function to generate ID from text (same as FloatingToc)
 const generateId = (text: string): string => {

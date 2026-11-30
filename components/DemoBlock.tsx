@@ -17,6 +17,14 @@ interface VueAppRef {
   unmount: () => void;
 }
 
+const getComponentName = (component: unknown, fallback: string): string => {
+  if ((typeof component === 'object' || typeof component === 'function') && component !== null) {
+    const name = (component as { name?: unknown }).name;
+    if (typeof name === 'string') return name;
+  }
+  return fallback;
+};
+
 export function DemoBlock({ componentCode }: DemoBlockProps) {
   const [expanded, setExpanded] = useState(false);
   const [renderedComponent, setRenderedComponent] = useState<ReactElement | null>(null);
@@ -59,11 +67,13 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
     const usesMediaApron = componentCode.includes('Video') || componentCode.includes('Audio');
     
     if (usesMediaApron) {
-      const existingLink = document.querySelector('link[href*="@media-apron/react"]');
+      const isVueDemo = componentCode.includes('<template>');
+      const styleHref = isVueDemo ? '/media-apron-vue-next.css' : 'https://unpkg.com/@media-apron/react@latest/dist/index.css';
+      const existingLink = document.querySelector(`link[href="${styleHref}"]`);
       if (!existingLink) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = 'https://unpkg.com/@media-apron/react@latest/dist/index.css';
+        link.href = styleHref;
         link.onerror = () => {
           console.warn('Failed to load @media-apron/react styles from CDN');
         };
@@ -182,11 +192,11 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
         return new Promise<void>((resolve) => {
           if (typeof document !== 'undefined') {
             // 检查样式是否已经加载
-            const existingLink = document.querySelector('link[href*="@apron-design/vue-next"]');
+            const existingLink = document.querySelector('link[href="/vue-next-preview.css"]');
             if (!existingLink) {
               const link = document.createElement('link');
               link.rel = 'stylesheet';
-              link.href = 'https://unpkg.com/@apron-design/vue-next@21.0.1/dist/index.css';
+              link.href = '/vue-next-preview.css';
               link.onload = () => resolve();
               link.onerror = () => resolve();
               document.head.appendChild(link);
@@ -205,11 +215,12 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       // 提取模板部分
       // 需要匹配最外层的 <template> 标签，而不是内部的 <template #slot> 标签
       // 使用更智能的匹配：找到第一个 <template>，然后找到最后一个对应的 </template>
-      const templateStart = code.indexOf('<template>');
-      if (templateStart === -1) {
+      const templateOpen = code.match(/<template(?:\s[^>]*)?>/);
+      if (!templateOpen || templateOpen.index === undefined) {
         setError('未找到 <template> 标签');
         return;
       }
+      const templateStart = templateOpen.index;
       
       // 从后往前找最后一个 </template>，确保匹配最外层的标签
       const templateEnd = code.lastIndexOf('</template>');
@@ -219,10 +230,10 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       }
       
       // 提取模板内容（去掉最外层的 <template> 和 </template> 标签）
-      templateContent = code.slice(templateStart + '<template>'.length, templateEnd).trim();
+      templateContent = code.slice(templateStart + templateOpen[0].length, templateEnd).trim();
       
       // 提取 script 部分
-      const scriptMatch = code.match(/<script setup>([\s\S]*?)<\/script>/);
+      const scriptMatch = code.match(/<script setup(?:\s[^>]*)?>([\s\S]*?)<\/script>/);
       let scriptCode = '';
       if (scriptMatch) {
         scriptCode = scriptMatch[1];
@@ -279,10 +290,32 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       // Vue 3 支持多个根节点，但如果模板只有一个根元素，直接使用可以避免额外的包装
       // 命名插槽语法 #name（v-slot:name 的简写）应该能被 Vue 3 的模板编译器正确处理
       // 直接使用模板内容，让 Vue 3 的编译器处理命名插槽
-      appConfig.template = templateContent;
+      // Compile the isolated outer template explicitly so nested named-slot templates
+      // are compiled as Vue slots instead of being treated as literal markup.
+      appConfig.render = vueModule.compile(templateContent);
       
       // 创建 Vue 应用
       const app = createApp(appConfig);
+
+      // Vue media components are bundled separately from the core component library.
+      if (templateContent.includes('ad-video') || templateContent.includes('ad-audio')) {
+        try {
+          const mediaVue = await import('@media-apron/vue-next');
+          for (const [key, component] of Object.entries(mediaVue)) {
+            if (key === 'default' || key === '__esModule') continue;
+            app.component(key, component as any);
+            const componentName = getComponentName(component, key);
+            const kebabName = componentName.replace(/([A-Z])/g, (match, p1, offset) =>
+              (offset > 0 ? '-' : '') + p1.toLowerCase()
+            );
+            app.component(kebabName, component as any);
+            if (key === 'Video' || componentName === 'Video') app.component('ad-video', component as any);
+            if (key === 'Audio' || componentName === 'Audio') app.component('ad-audio', component as any);
+          }
+        } catch (err) {
+          console.error('Failed to load @media-apron/vue-next:', err);
+        }
+      }
       
       // 动态导入 code-apron Vue 组件
       let CodeApronVue = null;
@@ -294,7 +327,9 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       
       // 注册所有 Apron Vue 组件
       const registeredComponents: string[] = [];
-      Object.keys(ApronVueComponents).forEach(key => {
+      Object.keys(ApronVueComponents)
+        .filter(key => key !== 'default' && key !== '__esModule')
+        .forEach(key => {
         const component = ApronVueComponents[key as keyof typeof ApronVueComponents];
         
         // 注册驼峰命名的组件
@@ -302,7 +337,8 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
         registeredComponents.push(key);
         
         // 同时注册短横线命名的组件（修正首字母大写的处理）
-        const kebabName = key.replace(/([A-Z])/g, (match, p1, offset) => {
+        const componentName = getComponentName(component, key);
+        const kebabName = componentName.replace(/([A-Z])/g, (match, p1, offset) => {
           return (offset > 0 ? '-' : '') + p1.toLowerCase();
         });
         app.component(kebabName, component);
@@ -321,30 +357,33 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
             registeredComponents.push('ad-popover');
           }
         }
-      });
+        });
       
       // 注册所有 Code Apron Vue 组件
       if (CodeApronVue) {
-        Object.keys(CodeApronVue).forEach(key => {
-          const component = (CodeApronVue as any)[key];
+        Object.keys(CodeApronVue)
+          .filter(key => key !== 'default' && key !== '__esModule')
+          .forEach(key => {
+            const component = (CodeApronVue as any)[key];
           
-          // 注册驼峰命名的组件
-          app.component(key, component);
-          registeredComponents.push(key);
+            // 注册驼峰命名的组件
+            app.component(key, component);
+            registeredComponents.push(key);
           
-          // 同时注册短横线命名的组件
-          const kebabName = key.replace(/([A-Z])/g, (match, p1, offset) => {
-            return (offset > 0 ? '-' : '') + p1.toLowerCase();
+            // 同时注册短横线命名的组件
+            const componentName = getComponentName(component, key);
+            const kebabName = componentName.replace(/([A-Z])/g, (match, p1, offset) => {
+              return (offset > 0 ? '-' : '') + p1.toLowerCase();
+            });
+            app.component(kebabName, component);
+            registeredComponents.push(kebabName);
+          
+            // 为 Barcode 组件添加 ad-barcode 别名（文档中使用的名称）
+            if (key === 'Barcode') {
+              app.component('ad-barcode', component);
+              registeredComponents.push('ad-barcode');
+            }
           });
-          app.component(kebabName, component);
-          registeredComponents.push(kebabName);
-          
-          // 为 Barcode 组件添加 ad-barcode 别名（文档中使用的名称）
-          if (key === 'Barcode') {
-            app.component('ad-barcode', component);
-            registeredComponents.push('ad-barcode');
-          }
-        });
       }
       
       // 检查 popover 和 popconfirm 是否已注册

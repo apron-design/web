@@ -69,6 +69,16 @@
   gap: 10px;
 }
 
+.page-header-utilities {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-header-menu-toggle {
+  display: none;
+}
+
 .page-header-nav-link {
   position: relative;
   z-index: 2;
@@ -163,20 +173,107 @@
 }
 
 @media (max-width: 768px) {
+  .page-header {
+    padding: 0 12px;
+  }
+
+  .page-header-container {
+    gap: 10px;
+    min-width: 0;
+    justify-content: space-between;
+  }
+
   .page-header-left {
-    gap: 12px;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .page-header-left .search-button,
+  .page-header-left .search-trigger {
+    display: none;
   }
   
   .page-header-logo {
-    width: 120px;
+    width: 88px;
   }
   
   .page-header-actions {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    padding: 12px 16px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+
+    [apron-theme="dark"] & {
+      background: rgba(0, 0, 0, 0.98);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  .page-header-utilities {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
     gap: 12px;
+    padding: 4px 8px 0;
+  }
+
+  .page-header-menu-toggle {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    padding: 10px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
   }
   
   .page-header-nav-link {
     font-size: 13px;
-    padding: 6px 8px;
+    height: auto;
+    padding: 10px 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+    white-space: normal;
+  }
+
+  .page-header-icon-button,
+  .theme-switcher-wrapper {
+    min-height: 40px;
+    width: 40px;
+  }
+
+  .theme-switcher-wrapper {
+    justify-content: center;
+  }
+
+  .theme-toggle-button {
+    width: 40px;
+    height: 40px;
   }
 }

@@ -16,10 +16,12 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   
   // 配置 Turbopack（Next.js 16 默认使用）
-  // 使用 stub 文件替换 @code-apron/vue-next，避免构建时的 .vue 文件解析错误
+  // 使用仓库内可发布的 JS 实现，避免依赖 npm 包中缺失的 .vue 构建产物。
   turbopack: {
     resolveAlias: {
-      '@code-apron/vue-next': './lib/code-apron-stub.js',
+      '@code-apron/vue-next': './packages/code-apron-vue-next/src/index.js',
+      '@apron-design/vue-next': './packages/vue-next-preview/index.js',
+      '@media-apron/vue-next': './packages/media-apron-vue-next-preview/index.js',
     },
   },
   
@@ -27,7 +29,9 @@ const nextConfig: NextConfig = {
   webpack: (config, { isServer }) => {
     config.resolve.alias = {
       ...config.resolve.alias,
-      '@code-apron/vue-next': path.resolve('./lib/code-apron-stub.js'),
+      '@code-apron/vue-next': path.resolve('./packages/code-apron-vue-next/src/index.js'),
+      '@apron-design/vue-next': path.resolve('./packages/vue-next-preview/index.js'),
+      '@media-apron/vue-next': path.resolve('./packages/media-apron-vue-next-preview/index.js'),
     };
     
     // 处理组件库的 CSS 文件（包含 SCSS 语法但缺少源文件）

@@ -125,8 +125,14 @@ html[apron-theme="light"] body {
 
 
 .container {
-  width: 1180px;
+  width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 32px);
+  }
 }
 /* ==================== 自定义滚动条样式 ==================== */
 
