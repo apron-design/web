@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@media-apron/react/dist/style.css";
+@import "@media-apron/vue-next/dist/style.css";
+@import "@apron-design/vue-next/styles";
 
 @variant dark (&[apron-theme="dark"]);
 

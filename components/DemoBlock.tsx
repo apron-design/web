@@ -59,29 +59,6 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
     loadCodeApronReact();
   }, []);
 
-  // 加载 media-apron 样式
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    
-    // 检查代码中是否使用了 media-apron 组件
-    const usesMediaApron = componentCode.includes('Video') || componentCode.includes('Audio');
-    
-    if (usesMediaApron) {
-      const isVueDemo = componentCode.includes('<template>');
-      const styleHref = isVueDemo ? '/media-apron-vue-next.css' : 'https://unpkg.com/@media-apron/react@latest/dist/index.css';
-      const existingLink = document.querySelector(`link[href="${styleHref}"]`);
-      if (!existingLink) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = styleHref;
-        link.onerror = () => {
-          console.warn('Failed to load @media-apron/react styles from CDN');
-        };
-        document.head.appendChild(link);
-      }
-    }
-  }, [componentCode]);
-
   // 处理 React 代码
   const renderReactComponent = (code: string): ReactElement | null => {
     try {
@@ -186,31 +163,6 @@ export function DemoBlock({ componentCode }: DemoBlockProps) {
       // @ts-expect-error TS7016: Could not find a declaration file for module
       const vueModule = await import('vue/dist/vue.esm-bundler.js');
       const { createApp, ref } = vueModule;
-      
-      // 动态加载样式文件
-      const loadStyles = () => {
-        return new Promise<void>((resolve) => {
-          if (typeof document !== 'undefined') {
-            // 检查样式是否已经加载
-            const existingLink = document.querySelector('link[href="/vue-next-preview.css"]');
-            if (!existingLink) {
-              const link = document.createElement('link');
-              link.rel = 'stylesheet';
-              link.href = '/vue-next-preview.css';
-              link.onload = () => resolve();
-              link.onerror = () => resolve();
-              document.head.appendChild(link);
-            } else {
-              resolve();
-            }
-          } else {
-            resolve();
-          }
-        });
-      };
-      
-      // 等待样式加载完成
-      await loadStyles();
       
       // 提取模板部分
       // 需要匹配最外层的 <template> 标签，而不是内部的 <template #slot> 标签
