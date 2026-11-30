@@ -2,6 +2,22 @@
 
 Apron Design Flutter 是基于 Flutter 原生 Widget 的组件库，提供与 Apron Design 设计语言一致的主题和常用界面组件。组件包目前仍在持续完善中，具体可用范围以当前版本的导出和示例为准。
 
+## Android 真机体验
+
+可在 Android 真机上安装体验 Flutter 示例应用。你也可以用手机扫描下方二维码打开本页面，再点击下载按钮获取 APK。
+
+<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px;border:1px solid #e4e4e7;border-radius:12px">
+  <div>
+    <p><strong>下载 Android APK</strong></p>
+    <p>APK 下载地址准备中，发布后可直接点击下方按钮安装体验。</p>
+    <a href="#" aria-disabled="true" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#a1a1aa;color:white;text-decoration:none;pointer-events:none">APK 即将提供</a>
+  </div>
+  <div style="text-align:center">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fapron.design%2Fflutter%2Fgetting-started" alt="扫描后打开 Flutter 开始使用页面的二维码" width="160" height="160" />
+    <p>扫码打开本页面，再点击下载 APK</p>
+  </div>
+</div>
+
 ## 环境要求
 
 - Flutter 3.27 或更高版本
