@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       '@code-apron/vue-next': './packages/code-apron-vue-next/src/index.js',
+      '@apron-design/vue-next': './packages/vue-next-preview/index.js',
+      '@media-apron/vue-next': './packages/media-apron-vue-next-preview/index.js',
     },
   },
   
@@ -28,6 +30,8 @@ const nextConfig: NextConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@code-apron/vue-next': path.resolve('./packages/code-apron-vue-next/src/index.js'),
+      '@apron-design/vue-next': path.resolve('./packages/vue-next-preview/index.js'),
+      '@media-apron/vue-next': path.resolve('./packages/media-apron-vue-next-preview/index.js'),
     };
     
     // 处理组件库的 CSS 文件（包含 SCSS 语法但缺少源文件）

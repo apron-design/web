@@ -64,6 +64,10 @@
   }
 }
 
+.documents-mobile-nav-toggle {
+  display: none;
+}
+
 .documents-nav {
   padding: 40px 0; // 减少右侧内边距
 }
@@ -241,5 +245,120 @@
         margin-bottom: 0;
       }
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .documents-content {
+    display: block;
+    padding-top: 60px;
+    min-height: calc(100vh - 60px);
+  }
+
+  .documents-mobile-nav-toggle {
+    display: flex;
+    position: fixed;
+    z-index: 30;
+    left: 16px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #dedede;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    color: #333;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+
+    [apron-theme="dark"] & {
+      border-color: #444;
+      background: rgba(20, 20, 20, 0.96);
+      color: #eee;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #4c9eea;
+      outline-offset: 3px;
+    }
+  }
+
+  .documents-sidebar {
+    display: none;
+    position: fixed;
+    z-index: 19;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: auto;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.12);
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  .documents-nav {
+    padding: 20px 0;
+  }
+
+  .documents-main {
+    padding: 0 16px;
+  }
+
+  .documents-container {
+    max-width: none;
+    margin: 0;
+    padding: 32px 0 64px;
+  }
+
+  .documents-container h1 {
+    font-size: clamp(32px, 9vw, 42px);
+    overflow-wrap: anywhere;
+  }
+
+  .documents-container .lead {
+    font-size: 17px;
+    margin-bottom: 32px;
+  }
+
+  .doc-section {
+    margin-bottom: 36px;
+
+    h2 {
+      font-size: 26px;
+    }
+
+    p,
+    ul {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .documents-container img,
+  .documents-container video,
+  .documents-container iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .documents-container table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

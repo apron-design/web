@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
@@ -14,6 +14,8 @@ interface PageHeaderProps {
 
 export function PageHeader({ backgrounded }: PageHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -29,6 +31,19 @@ export function PageHeader({ backgrounded }: PageHeaderProps) {
       return () => window.removeEventListener("scroll", handleScroll);
     }
   }, [backgrounded]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer);
+  }, [mobileMenuOpen]);
 
 
 
@@ -78,7 +93,7 @@ export function PageHeader({ backgrounded }: PageHeaderProps) {
   ];
 
   return (
-    <header className={`page-header ${showBackground ? "page-header--backgrounded" : ""}`}>
+    <header ref={headerRef} className={`page-header ${showBackground ? "page-header--backgrounded" : ""}`}>
       <div className="page-header-container">
         <div className="page-header-left">
           <Link href="/" className="page-header-logo">
@@ -102,35 +117,51 @@ export function PageHeader({ backgrounded }: PageHeaderProps) {
           {/* 将搜索按钮放在 logo 右边 */}
           <SearchButton />
         </div>
+
+        <button
+          type="button"
+          className="page-header-menu-toggle"
+          aria-label={mobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="page-header-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         
-        <div className="page-header-actions">
+        <div id="page-header-navigation" className={`page-header-actions${mobileMenuOpen ? ' is-open' : ''}`}>
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`page-header-nav-link ${isNavActive(item.href) ? 'active' : ''}`}
+              onClick={() => setMobileMenuOpen(false)}
             >
               {item.label}
             </Link>
           ))}
           
-          <Link 
-            href="https://github.com/apron-design"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="page-header-icon-button"
-            aria-label="GitHub"
-          >
-            <Image
-              src="/assets/icons/github.svg"
-              alt="GitHub"
-              width={24}
-              height={24}
-              className="page-header-icon"
-            />
-          </Link>
-          
-          <ThemeSwitcher />
+          <div className="page-header-utilities">
+            <Link
+              href="https://github.com/apron-design"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="page-header-icon-button"
+              aria-label="GitHub"
+            >
+              <Image
+                src="/assets/icons/github.svg"
+                alt="GitHub"
+                width={24}
+                height={24}
+                className="page-header-icon"
+              />
+            </Link>
+
+            <ThemeSwitcher />
+          </div>
         </div>
       </div>
     </header>

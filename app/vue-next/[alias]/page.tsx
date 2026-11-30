@@ -15,6 +15,7 @@ export function generateStaticParams() {
     { alias: 'avatar' },
     { alias: 'badge' },
     { alias: 'card' },
+    { alias: 'calendar' },
     { alias: 'collapse' },
     { alias: 'empty' },
     { alias: 'image' },
@@ -83,8 +84,8 @@ const navigation = [
       { label: '空状态 Empty', href: '/vue-next/empty' },
       { label: '图片 Image', href: '/vue-next/image' },
       { label: '气泡 Popover', href: '/vue-next/popover' },
-      { label: '标签页 Tabs', href: '/vue-next/tabs' },
       { label: '标签 Tag', href: '/vue-next/tag' },
+      { label: '标签页 Tabs', href: '/vue-next/tabs' },
       { label: '时间线 Timeline', href: '/vue-next/timeline' },
       { label: '工具提示 Tooltip', href: '/vue-next/tooltip' }
     ],
@@ -92,17 +93,18 @@ const navigation = [
   {
     title: '机器码',
     items: [
-      { label: '条形码 Barcode', href: '/vue-next/barcode' },
       { label: '二维码 2D Barcode', href: '/vue-next/2d-barcode' },
+      { label: '条形码 Barcode', href: '/vue-next/barcode' },
     ],
   },
   {
     title: '表单',
     items: [
-      { label: '表单 Form', href: '/vue-next/form' },
+      { label: '日历 Calendar', href: '/vue-next/calendar' },
       { label: '级联选择器 Cascader', href: '/vue-next/cascader' },
       { label: '复选框 Checkbox', href: '/vue-next/checkbox' },
       { label: '日期选择器 DatePicker', href: '/vue-next/date-picker' },
+      { label: '表单 Form', href: '/vue-next/form' },
       { label: '输入框 Input', href: '/vue-next/input' },
       { label: '一次性密码输入框 Input OTP', href: '/vue-next/input-otp' },
       { label: '单选框 Radio', href: '/vue-next/radio' },
@@ -134,8 +136,8 @@ const navigation = [
   {
     title: '媒体',
     items: [
-      { label: '视频 Video', href: '/vue-next/video' },
       { label: '音频 Audio', href: '/vue-next/audio' },
+      { label: '视频 Video', href: '/vue-next/video' },
     ],
   },
 ];

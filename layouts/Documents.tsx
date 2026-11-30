@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { PageHeader } from '@/components/PageHeader';
 import { PageFooter } from '@/components/PageFooter';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './Documents.scss';
 
 interface NavItem {
@@ -24,6 +24,22 @@ interface DocumentsProps {
 export function Documents({ navigation, children }: DocumentsProps) {
   const pathname = usePathname();
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const navToggleRef = useRef<HTMLButtonElement>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!sidebarRef.current?.contains(target) && !navToggleRef.current?.contains(target)) {
+        setMobileNavOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer);
+  }, [mobileNavOpen]);
 
   // 保存和恢复侧边栏滚动位置
   useEffect(() => {
@@ -55,8 +71,21 @@ export function Documents({ navigation, children }: DocumentsProps) {
       <PageHeader backgrounded />
       
       <div className="documents-content">
-        <aside className="documents-sidebar" ref={sidebarRef}>
-          <nav className="documents-nav">
+        <button
+          ref={navToggleRef}
+          className="documents-mobile-nav-toggle"
+          type="button"
+          aria-expanded={mobileNavOpen}
+          aria-controls="documents-navigation"
+          aria-label={mobileNavOpen ? '关闭导航目录' : '打开导航目录'}
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <aside className={`documents-sidebar${mobileNavOpen ? ' is-open' : ''}`} ref={sidebarRef}>
+          <nav className="documents-nav" id="documents-navigation">
             {navigation.map((section, index) => (
               <div className="nav-section" key={index}>
                 <h3 className="nav-section-title">{section.title}</h3>
@@ -71,7 +100,7 @@ export function Documents({ navigation, children }: DocumentsProps) {
                         className={`nav-item ${isActive ? 'active' : ''}`} 
                         key={itemIndex}
                       >
-                        <a href={item.href}>{item.label}</a>
+                        <a href={item.href} onClick={() => setMobileNavOpen(false)}>{item.label}</a>
                       </li>
                     );
                   })}

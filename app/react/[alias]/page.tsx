@@ -84,8 +84,8 @@ const navigation = [
       { label: '空状态 Empty', href: '/react/empty' },
       { label: '图片 Image', href: '/react/image' },
       { label: '气泡 Popover', href: '/react/popover' },
-      { label: '标签页 Tabs', href: '/react/tabs' },
       { label: '标签 Tag', href: '/react/tag' },
+      { label: '标签页 Tabs', href: '/react/tabs' },
       { label: '时间线 Timeline', href: '/react/timeline' },
       { label: '工具提示 Tooltip', href: '/react/tooltip' }
     ],
@@ -93,18 +93,18 @@ const navigation = [
   {
     title: '机器码',
     items: [
-      { label: '条形码 Barcode', href: '/react/barcode' },
       { label: '二维码 2D Barcode', href: '/react/2d-barcode' },
+      { label: '条形码 Barcode', href: '/react/barcode' },
     ],
   },
   {
     title: '表单',
     items: [
-      { label: '表单 Form', href: '/react/form' },
+      { label: '日历 Calendar', href: '/react/calendar' },
       { label: '级联选择器 Cascader', href: '/react/cascader' },
       { label: '复选框 Checkbox', href: '/react/checkbox' },
-      { label: '日历 Calendar', href: '/react/calendar' },
       { label: '日期选择器 DatePicker', href: '/react/date-picker' },
+      { label: '表单 Form', href: '/react/form' },
       { label: '输入框 Input', href: '/react/input' },
       { label: '一次性密码输入框 Input OTP', href: '/react/input-otp' },
       { label: '单选框 Radio', href: '/react/radio' },
@@ -136,8 +136,8 @@ const navigation = [
   {
     title: '媒体',
     items: [
-      { label: '视频 Video', href: '/react/video' },
       { label: '音频 Audio', href: '/react/audio' },
+      { label: '视频 Video', href: '/react/video' },
     ],
   },
 ];

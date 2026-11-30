@@ -468,6 +468,116 @@
   align-items: center;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    min-height: 0;
+    height: auto;
+    padding: 100px 0 48px;
+
+    .hero-container {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+
+      .hero-content h1 {
+        font-size: clamp(24px, 7vw, 32px);
+      }
+
+      .hero-window-container {
+        width: 100%;
+        height: auto;
+        min-height: 260px;
+        overflow: hidden;
+      }
+    }
+  }
+
+  .who-are-using,
+  .design-container,
+  .development-container {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .design-container {
+    .design-intro-container {
+      height: auto;
+      min-height: 360px;
+      padding: 24px;
+
+      .design-intro {
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      .figma-design-window {
+        width: 620px;
+        height: 335px;
+        right: -300px;
+        bottom: -160px;
+      }
+    }
+
+    .design-keywords-container {
+      flex-wrap: wrap;
+
+      .design-keyword-item {
+        width: 50%;
+        height: 72px;
+        font-size: 14px;
+
+        .keyword {
+          font-size: 19px;
+        }
+      }
+    }
+  }
+
+  .development-container .development-features {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 40px;
+
+    .feature-item {
+      padding: 28px 20px;
+    }
+
+    .bash-container {
+      max-width: 100%;
+      padding-left: 14px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+  }
+
+  .recommend-users-container {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 64px;
+
+    .recommend-container {
+      height: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    .half-container,
+    .right-container {
+      width: 100%;
+      height: auto;
+      padding-left: 0;
+    }
+
+    .recommend-blocks-container {
+      gap: 32px;
+    }
+  }
+}
+
 .mini-program-qrcode {
   margin-bottom: 20px;
   
