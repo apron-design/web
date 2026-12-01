@@ -484,10 +484,7 @@
       }
 
       .hero-window-container {
-        width: 100%;
-        height: auto;
-        min-height: 260px;
-        overflow: hidden;
+        display: none;
       }
     }
   }
@@ -502,7 +499,7 @@
   .design-container {
     .design-intro-container {
       height: auto;
-      min-height: 360px;
+      min-height: 620px;
       padding: 24px;
 
       .design-intro {
@@ -512,19 +509,22 @@
       }
 
       .figma-design-window {
-        width: 620px;
-        height: 335px;
-        right: -300px;
+        width: 846px;
+        height: 457px;
+        right: -480px;
         bottom: -160px;
       }
     }
 
     .design-keywords-container {
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
 
       .design-keyword-item {
-        width: 50%;
-        height: 72px;
+        width: 100%;
+        height: auto;
+        min-height: 56px;
         font-size: 14px;
 
         .keyword {
@@ -565,15 +565,31 @@
       padding-bottom: 48px;
     }
 
-    .half-container,
-    .right-container {
+    .recommend-background {
+      .half-background {
+        width: 100%;
+      }
+
+      .right-background {
+        display: none;
+      }
+    }
+
+    .recommend-container .half-container,
+    .recommend-container .right-container {
       width: 100%;
+      max-width: 100%;
+      flex: 0 0 100%;
       height: auto;
       padding-left: 0;
     }
 
     .recommend-blocks-container {
       gap: 32px;
+    }
+
+    .right-container .testimonial-loop {
+      height: auto;
     }
   }
 }

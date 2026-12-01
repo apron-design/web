@@ -186,7 +186,7 @@ export default function Home() {
               <div className="design-content-text">我们使用 Figma 将设计原则和组件设计开源，了解 Apron Design 的设计思想，这里有包括全局色、文字、图标和布局的指南。</div>
             </div>
             <div className="figma-design-window">
-              <div data-aos="fade-up-left" style={{ width: '100%', height: '100%', borderRadius: 8, overflow: 'hidden' }}>
+              <div data-aos="fade-up-left" data-aos-duration="700" data-aos-offset="80" style={{ width: '100%', height: '100%', borderRadius: 8, overflow: 'hidden' }}>
                 <Image src="/assets/images/figma-design-window.png" alt="Figma Design Window" fill />
               </div>
             </div>

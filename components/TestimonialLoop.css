@@ -88,3 +88,72 @@
 [apron-theme="dark"] .testimonial-card__name-company {
   color: #e6e6e6;
 }
+
+.testimonial-mobile-carousel {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.testimonial-mobile-track {
+  display: flex;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.testimonial-mobile-carousel.is-dragging .testimonial-mobile-track {
+  transition: none;
+}
+
+.testimonial-mobile-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.testimonial-mobile-carousel .testimonial-card {
+  width: 100%;
+  min-height: 300px;
+  box-sizing: border-box;
+  padding: 28px 24px;
+}
+
+.testimonial-mobile-carousel .testimonial-card__quote {
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.testimonial-mobile-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.testimonial-mobile-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8b8b8;
+  cursor: pointer;
+}
+
+.testimonial-mobile-dots button.is-active {
+  width: 20px;
+  border-radius: 999px;
+  background: #393939;
+}
+
+[apron-theme="dark"] .testimonial-mobile-dots button {
+  background: #666;
+}
+
+[apron-theme="dark"] .testimonial-mobile-dots button.is-active {
+  background: #eee;
+}

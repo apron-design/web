@@ -260,7 +260,7 @@
     position: fixed;
     z-index: 30;
     left: 16px;
-    bottom: max(20px, env(safe-area-inset-bottom));
+    top: 76px;
     width: 48px;
     height: 48px;
     align-items: center;
@@ -307,6 +307,7 @@
 
     &.is-open {
       display: block;
+      z-index: 31;
     }
   }
 
@@ -321,7 +322,7 @@
   .documents-container {
     max-width: none;
     margin: 0;
-    padding: 32px 0 64px;
+    padding: 80px 0 64px;
   }
 
   .documents-container h1 {

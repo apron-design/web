@@ -6,7 +6,7 @@ Apron Design Flutter 是基于 Flutter 原生 Widget 的组件库，提供与 Ap
 
 可在 Android 真机上安装体验 Flutter 示例应用。你也可以用手机扫描下方二维码打开本页面，再点击下载按钮获取 APK。
 
-[下载 Android APK](https://github.com/apron-design/dart/releases/download/v27.0.0-preview/v27.0.0-preview.apk)
+[下载 Android APK](https://github.com/apron-design/dart/releases/download/v27.0.0-preview/apron.design-v27.0.0-preview.apk)
 
 扫描下方二维码可在手机上打开本页面，再点击下载 APK：
 
