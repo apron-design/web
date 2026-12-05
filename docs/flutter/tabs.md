@@ -1,9 +1,13 @@
 # 标签页 ApronTabs
 
-`ApronTabs` 用于在相关内容视图之间切换。标签和页面内容由调用方提供。
+展示横向可选标签。当前组件负责标签选择，不负责渲染对应内容面板。
 
 ```dart
-ApronTabs(tabs: const ['概览', '详情'])
+ApronTabs(
+  tabs: const ['概览', '详情'],
+  index: selectedIndex,
+  onChanged: (index) => setState(() => selectedIndex = index),
+)
 ```
 
-受控状态、回调及内容面板的配置按当前组件 API 为准；此页面先提供文档入口。
+`tabs`、`index`、`onChanged` 必填；`capsule` 默认 `false`，设为 `true` 使用胶囊样式。空标签列表渲染为空组件。

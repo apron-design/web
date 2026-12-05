@@ -1,13 +1,26 @@
-# 选择器 ApronSelect
+# 选择器 ApronSelect<T>
 
-`ApronSelect<T>` 用于从给定选项中选择一个值。
+基于 Flutter `DropdownMenuItem<T>` 列表展示选择面板。选择器通过底部抽屉中的滚轮选择值。
 
 ```dart
 ApronSelect<String>(
   value: selected,
-  options: options,
-  onChanged: (value) {},
+  items: const [
+    DropdownMenuItem(value: 'a', child: Text('选项 A')),
+    DropdownMenuItem(value: 'b', child: Text('选项 B')),
+  ],
+  onChanged: (value) => setState(() => selected = value),
+  hint: '请选择',
 )
 ```
 
-选项类型和显示方式按业务数据配置；此处为开发文档草稿，详细参数将随 API 定稿补全。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前选中值 | `T?` | - |
+| items | 选项列表 | `List<DropdownMenuItem<T>>` | -（必填） |
+| onChanged | 值变化回调；为空或列表为空时不可选 | `ValueChanged<T?>?` | -（必填） |
+| hint | 未选择时显示的占位文本 | `String?` | `null` |
+
+受控使用时，在回调内更新父级状态以显示新值。

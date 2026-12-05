@@ -1,28 +1,24 @@
-# 主题
+# 主题与设计令牌
 
-Apron Design Flutter 通过 `ApronDesignTheme` 为组件提供颜色令牌，并以 Flutter `ThemeExtension` 接入应用主题。
+`ApronDesignTheme` 是 Flutter `ThemeExtension`。组件通过 `ApronDesignTheme.of(context)` 读取颜色令牌。
 
-## 配置亮色与暗色主题
+## 接入亮色和暗色模式
 
 ```dart
 MaterialApp(
   theme: ThemeData(extensions: const [ApronDesignTheme.light]),
   darkTheme: ThemeData(extensions: const [ApronDesignTheme.dark]),
-  home: const MyHomePage(),
+  themeMode: ThemeMode.system,
 )
 ```
 
-Flutter 根据 `ThemeMode` 选择 `theme` 或 `darkTheme`。如需跟随系统外观，可设置 `themeMode: ThemeMode.system`；这也是 `MaterialApp` 的默认行为。
+`themeMode` 可设为 `system`、`light` 或 `dark`。自定义主题时，将新的 `ApronDesignTheme` 实例加入 `ThemeData.extensions`。
 
-## 在自定义组件中读取令牌
+## 在自定义 Widget 中读取令牌
 
 ```dart
 final apronTheme = ApronDesignTheme.of(context);
-final textColor = apronTheme.text;
+Container(color: apronTheme.backgroundElevated)
 ```
 
-`ApronDesignTheme.of(context)` 优先读取最近 `ThemeData.extensions` 中的配置；未找到扩展时，根据当前 Material 主题亮度回退到 Apron 亮色或暗色主题。
-
-## 颜色令牌
-
-基础色定义在 `ApronColors` 中，主题扩展提供组件常用的前景、背景、边框、禁用态和危险态颜色。若要对全应用统一换肤，可基于 `ApronDesignTheme.light` 或 `.dark` 创建扩展实例并按需覆盖令牌。
+查找不到扩展时，`of(context)` 按 Material 主题亮度返回内置亮色或暗色配置。令牌覆盖主色、次色、文本层级、背景、边框、禁用和危险操作颜色。基础色板由 `ApronColors` 提供；组件自身的尺寸和间距规则不随主题改变。

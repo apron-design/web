@@ -1,12 +1,13 @@
 # 气泡 ApronPopover
 
-`ApronPopover` 用于围绕触发内容展示补充信息。可将它组合在按钮或图标等交互元素旁。
+点击触发器显示锚定的补充内容。
 
 ```dart
 ApronPopover(
-  content: const Text('更多信息'),
+  label: '帮助信息',
   child: const Icon(Icons.info_outline),
+  content: const Text('此处展示补充说明。'),
 )
 ```
 
-此处为用法草稿，具体触发方式与定位选项以当前实现为准。
+`child` 与 `content` 必填；`label` 默认“更多信息”，用于触发器提示。当前实现使用弹出菜单承载内容，不提供独立定位配置。

@@ -1,9 +1,21 @@
 # 警告 ApronAlert
 
-`ApronAlert` 用于在页面内持续展示需要关注的信息，支持信息、成功、警告和错误类型。
+页面内展示需要用户留意的信息，可选信息、成功、警告和错误类型。
 
 ```dart
-ApronAlert(type: ApronAlertType.info, message: '配置已保存')
+const ApronAlert(
+  message: '设置已保存',
+  type: ApronAlertType.success,
+  closable: true,
+)
 ```
 
-可关闭行为按 `ApronAlert` 的回调配置。不要用页面内警告替代需要用户确认的对话框。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| message | 提示内容 | `String` | -（必填） |
+| type | 提示类型：info、success、warning、error | `ApronAlertType` | `info` |
+| closable | 是否显示关闭操作 | `bool` | `false` |
+
+关闭后当前实例隐藏，重新展示需由外层重建。

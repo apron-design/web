@@ -1,9 +1,27 @@
 # 头像 ApronAvatar
 
-`ApronAvatar` 展示图片、图标或字符头像；`ApronAvatarGroup` 可将多个头像组合并重叠展示。
+支持图片源、图标/文字回退，以及圆形或方形外观。
 
 ```dart
-const ApronAvatar(child: Text('AD'))
+const ApronAvatar(
+  size: ApronAvatarSize.middle,
+  child: Text('AD'),
+)
 ```
 
-头像尺寸通过 `ApronAvatarSize` 选择：`mini`、`small`、`middle`、`large`。当使用图片时，可按组件的 `image` 参数传入图片资源；完整属性说明持续整理中。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| size | 头像尺寸：mini/small/middle/large 对应 28/34/40/64 | `ApronAvatarSize` | `middle` |
+| square | 使用 8 像素圆角方形 | `bool` | `false` |
+| image | 图片源；加载失败时回退默认人像图标 | `ImageProvider<Object>?` | `null` |
+| alt | 可访问性图片标签 | `String?` | `null` |
+| child | 无图片时显示的图标或文字 | `Widget?` | 默认人像图标 |
+
+### ApronAvatarGroup
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| children | 要重叠展示的头像 | `List<Widget>` | -（必填） |
+| overlap | 相邻头像的重叠量 | `double` | `12` |

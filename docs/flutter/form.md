@@ -1,12 +1,23 @@
 # 表单 ApronForm
 
-`ApronForm` 是 Flutter `Form` 的轻量封装，可承载标准表单字段并监听表单变化。
+`ApronForm` 是 Flutter `Form` 的轻量封装，接受一个表单子树。
 
 ```dart
 ApronForm(
-  onChanged: () {},
-  child: Column(children: const [Text('在此放置表单项')]),
+  autovalidateMode: AutovalidateMode.onUserInteraction,
+  onChanged: () => setState(() {}),
+  child: Column(children: [
+    ApronInput(label: '邮箱', type: ApronInputType.email),
+  ]),
 )
 ```
 
-表单校验仍可配合 Flutter 的 `Form` 与 `FormField` 机制使用。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| child | 表单内容 | `Widget` | -（必填） |
+| onChanged | 表单字段变化时回调 | `VoidCallback?` | `null` |
+| autovalidateMode | 自动校验模式 | `AutovalidateMode?` | `null` |
+
+校验和提交仍通过 Flutter 的 FormState/表单字段机制处理。

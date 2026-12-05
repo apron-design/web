@@ -1,11 +1,11 @@
-# 表单
+# 表单组件
 
-Flutter 包当前导出的表单组件包括：
+Apron Design 的表单控件通过 Flutter 风格的 value/callback 配对与页面状态交互。目录：
 
-- [ApronForm](/flutter/form)
-- [ApronCascader](/flutter/cascader)、[ApronCheckbox](/flutter/checkbox)、[ApronRadio](/flutter/radio)、[ApronSwitch](/flutter/switch)
-- [ApronCalendar](/flutter/calendar)、[ApronDatePicker](/flutter/date-picker)
-- [ApronInput](/flutter/input)、[ApronInputOtp](/flutter/input-otp)、[ApronTextarea](/flutter/textarea)
-- [ApronSelect](/flutter/select)
+- [表单容器 ApronForm](/flutter/form)
+- [输入框 ApronInput](/flutter/input)、[验证码输入 ApronInputOtp](/flutter/input-otp)、[选择器 ApronSelect](/flutter/select)
+- [复选框 ApronCheckbox](/flutter/checkbox)、[单选框 ApronRadio](/flutter/radio)、[开关 ApronSwitch](/flutter/switch)
+- [级联选择 ApronCascader](/flutter/cascader)
+- [日历 ApronCalendar](/flutter/calendar)、[日期选择 ApronDatePicker](/flutter/date-picker)
 
-这些组件基于 Flutter Widget 组合。字段校验、状态管理及各构造参数的详细说明将在 API 文档整理后补充。
+除明确为内部管理状态的组件外，控件通常由调用方保存当前值，并在回调中更新。字段校验可组合 Flutter 的 Form、FormField 和 validator。

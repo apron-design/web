@@ -1,9 +1,21 @@
 # 骨架屏 ApronSkeleton
 
-`ApronSkeleton` 在内容尚未就绪时展示占位轮廓，帮助保持页面布局稳定。
+为加载中的内容提供占位轮廓，并带有渐变动画。
 
 ```dart
-const ApronSkeleton()
+const Column(children: [
+  ApronSkeleton(width: 180, height: 18),
+  SizedBox(height: 8),
+  ApronSkeleton(width: 260, height: 14),
+  ApronSkeleton(circle: true, width: 40, height: 40),
+])
 ```
 
-数据加载完成后应切换为真实内容；骨架结构尽量贴近目标内容的布局。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| width | 占位宽度 | `double` | `double.infinity` |
+| height | 单行占位高度 | `double` | `16` |
+| circle | 是否渲染圆形；圆形直径使用 width | `bool` | `false` |
+| lines | 文本占位行数 | `int` | `1` |
