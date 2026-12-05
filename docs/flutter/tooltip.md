@@ -1,12 +1,12 @@
 # 工具提示 ApronTooltip
 
-`ApronTooltip` 用于在控件附近补充简短说明。
+为控件提供简短说明，底层采用 Flutter Tooltip 行为。
 
 ```dart
 ApronTooltip(
-  message: '查看帮助说明',
+  message: '查看帮助',
   child: const Icon(Icons.help_outline),
 )
 ```
 
-提示内容应简短；显示时机与平台交互遵循 Flutter 的提示控件习惯。
+`message` 和 `child` 均必填。触发时机和平台表现遵循 Flutter Tooltip 的默认交互。

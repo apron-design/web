@@ -1,9 +1,22 @@
-# 条码 ApronBarcode
+# 条码 ApronBarcode / ApronQrCode
 
-`ApronBarcode` 用于渲染一维条码或二维码预览。格式通过 `ApronBarcodeFormat` 或 `ApronBarcode2DFormat` 指定。
+## 一维条码
 
 ```dart
-ApronBarcode(data: '123456789', format: ApronBarcodeFormat.code128)
+ApronBarcode(
+  value: 'APRON-DESIGN-27',
+  format: ApronBarcodeFormat.code128,
+  width: 240,
+  height: 72,
+)
 ```
 
-条码数据应符合所选格式的编码要求；更多格式和尺寸选项以当前组件 API 为准。
+`value` 默认 APRONDESIGN；`format` 默认 code128，可选 upca/upce/ean13/ean8/code128/code39；宽高默认 220×72。数值制式须符合编码长度/校验要求。
+
+## 二维码
+
+```dart
+ApronQrCode(value: 'https://apron.design', size: 220)
+```
+
+二维码的 `value` 必填，`size` 默认 220。

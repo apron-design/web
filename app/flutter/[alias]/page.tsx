@@ -11,15 +11,18 @@ const componentLinks = [
   ['标签 Tag', 'tag'], ['时间线 Timeline', 'timeline'],
   ['工具提示 Tooltip', 'tooltip'], ['评分 Rate', 'rate'],
   ['条码 Barcode', 'barcode'], ['表单 Form', 'form'],
+  ['单元格 Cell', 'cell'],
   ['级联选择 Cascader', 'cascader'], ['复选框 Checkbox', 'checkbox'],
   ['日历 Calendar', 'calendar'], ['日期选择 DatePicker', 'date-picker'],
   ['输入框 Input', 'input'], ['验证码 InputOtp', 'input-otp'],
   ['单选 Radio', 'radio'], ['选择器 Select', 'select'],
-  ['开关 Switch', 'switch'], ['文本域 Textarea', 'textarea'],
+  ['开关 Switch', 'switch'],
   ['警告 Alert', 'alert'], ['抽屉 Drawer', 'drawer'],
-  ['消息 Message', 'message'], ['模态框 Modal', 'modal'],
   ['气泡确认 Popconfirm', 'popconfirm'], ['加载 Spin', 'spin'],
   ['骨架屏 Skeleton', 'skeleton'], ['步骤 Steps', 'steps'],
+  ['下拉刷新 PullDownRefresh', 'pull-down-refresh'],
+  ['操作菜单 ActionSheet', 'action-sheet'],
+  ['点击波纹 Ripple', 'ripple'], ['底部导航 Dock', 'dock'],
   ['视频 Video', 'video'], ['音频 Audio', 'audio'],
 ] as const;
 
@@ -49,9 +52,9 @@ const navigation = [
     { label: '栅格 Grid', href: '/flutter/grid' },
     { label: '间距 Space', href: '/flutter/space' },
   ] },
-  { title: '数据展示', items: makeItems(['avatar', 'badge', 'card', 'collapse', 'empty', 'image', 'popover', 'tabs', 'tag', 'timeline', 'tooltip', 'rate', 'barcode']) },
-  { title: '表单', items: makeItems(['form', 'cascader', 'checkbox', 'calendar', 'date-picker', 'input', 'input-otp', 'radio', 'select', 'switch', 'textarea']) },
-  { title: '反馈与导航', items: makeItems(['alert', 'drawer', 'message', 'modal', 'popconfirm', 'spin', 'skeleton', 'steps']) },
+  { title: '数据展示', items: makeItems(['avatar', 'badge', 'card', 'cell', 'collapse', 'empty', 'image', 'popover', 'tabs', 'tag', 'timeline', 'tooltip', 'rate', 'barcode']) },
+  { title: '表单', items: makeItems(['form', 'cascader', 'checkbox', 'calendar', 'date-picker', 'input', 'input-otp', 'radio', 'select', 'switch']) },
+  { title: '反馈与导航', items: makeItems(['alert', 'drawer', 'popconfirm', 'spin', 'skeleton', 'steps', 'pull-down-refresh', 'action-sheet', 'ripple', 'dock']) },
   { title: '媒体', items: makeItems(['video', 'audio']) },
 ];
 

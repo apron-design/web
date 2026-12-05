@@ -1,11 +1,12 @@
 # 时间线 ApronTimeline
 
-`ApronTimeline` 按顺序呈现事件。使用 `ApronTimelineItem` 描述每项内容。
+按垂直顺序展示事件。每个节点用 `ApronTimelineItem` 声明。
 
 ```dart
 ApronTimeline(items: const [
-  ApronTimelineItem(title: '已创建', description: '今天 09:30'),
+  ApronTimelineItem(title: '订单创建', subtitle: '今天 09:30'),
+  ApronTimelineItem(title: '已发货', subtitle: '今天 14:10'),
 ])
 ```
 
-时间线的状态、颜色和布局参数持续整理中。
+条目 `title` 必填；`subtitle` 和 `color` 可选。时间线的 `items` 必填；节点颜色未指定时使用主题边框色。

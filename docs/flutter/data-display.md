@@ -1,19 +1,11 @@
-# 数据展示
+# 数据展示组件
 
-Flutter 包当前导出的数据展示组件包括：
+此目录涵盖头像、标签、内容卡片、选择反馈与媒体码展示：
 
-- [ApronAvatar：头像及头像组](/flutter/avatar)
-- [ApronBadge：徽标](/flutter/badge)
-- [ApronCard：卡片结构](/flutter/card)
-- [ApronCollapse：折叠内容](/flutter/collapse)
-- [ApronEmpty：空状态](/flutter/empty)
-- [ApronImage：图片展示与预览](/flutter/image)
-- [ApronPopover：气泡内容](/flutter/popover)
-- [ApronTabs：标签页](/flutter/tabs)
-- [ApronTag：标签](/flutter/tag)
-- [ApronTimeline：时间线](/flutter/timeline)
-- [ApronTooltip：工具提示](/flutter/tooltip)
-- [ApronRate：评分](/flutter/rate)
-- [ApronBarcode：条形码预览](/flutter/barcode)
+- [头像 ApronAvatar](/flutter/avatar)、[徽标 ApronBadge](/flutter/badge)、[卡片 ApronCard](/flutter/card)
+- [折叠面板 ApronCollapse](/flutter/collapse)、[空状态 ApronEmpty](/flutter/empty)、[图片 ApronImage](/flutter/image)
+- [气泡 ApronPopover](/flutter/popover)、[标签页 ApronTabs](/flutter/tabs)、[标签 ApronTag](/flutter/tag)
+- [时间线 ApronTimeline](/flutter/timeline)、[工具提示 ApronTooltip](/flutter/tooltip)、[评分 ApronRate](/flutter/rate)
+- [条码 ApronBarcode 与 ApronQrCode](/flutter/barcode)、[单元格 ApronCellGroup / ApronCellItem](/flutter/cell)
 
-组件 API 与演示仍在持续整理，使用前请以 `apron_design.dart` 当前导出和包内示例为准。
+每个页面按 Dart 包当前公开构造函数说明用法；所有控件从 `apron_design.dart` 统一导出。

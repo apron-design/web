@@ -1,9 +1,23 @@
 # 标签 ApronTag
 
-`ApronTag` 用于标记状态或分类，支持主要样式以及可关闭交互。
+用于状态和分类标识，支持主要样式及关闭操作。
 
 ```dart
-ApronTag(child: const Text('进行中'))
+ApronTag(
+  primary: true,
+  closable: true,
+  onClose: removeTag,
+  child: const Text('进行中'),
+)
 ```
 
-可设置 `primary`、`closable` 和 `onClose`。只有提供关闭回调时，关闭交互才有实际动作。
+## API
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| child | 标签内容 | `Widget` | -（必填） |
+| primary | 使用主要样式 | `bool` | `false` |
+| closable | 显示关闭入口 | `bool` | `false` |
+| onClose | 关闭时回调 | `VoidCallback?` | `null` |
+
+关闭后当前实例隐藏；需要恢复时由上层状态重建。
