@@ -14,6 +14,7 @@ import json from 'highlight.js/lib/languages/json';
 import dart from 'highlight.js/lib/languages/dart';
 import { FloatingToc } from '@/components/FloatingToc';
 import { DemoBlock } from '@/components/DemoBlock';
+import { iconApronCategories } from '@/components/iconApronCatalog';
 import './MarkdownRenderer.scss';
 
 // Register languages
@@ -51,6 +52,7 @@ interface MarkdownRendererProps {
 
 export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   useEffect(() => {
+    const iconTimers: number[] = [];
     // Highlight code blocks
     document.querySelectorAll('pre code').forEach((block) => {
       hljs.highlightElement(block as HTMLElement);
@@ -169,6 +171,114 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       pre.appendChild(langLabel);
       pre.appendChild(button);
     });
+
+    // Render the published Icon Apron SVG catalog in the React icon guide.
+    document.querySelectorAll<HTMLElement>('[data-icon-gallery="true"]').forEach((gallery) => {
+      if (gallery.dataset.rendered === 'true') return;
+      gallery.dataset.rendered = 'true';
+
+      gallery.classList.add('icon-apron-catalog');
+      iconApronCategories.forEach(({ name: categoryName, icons }, categoryIndex) => {
+        const categoryIcons = icons.filter((iconName) => iconName !== 'ap-set-time');
+        const section = document.createElement('section');
+        section.className = 'icon-apron-category';
+        section.id = `icon-apron-category-${categoryIndex}`;
+        section.innerHTML = `<h3>${categoryName}<span>${categoryIcons.length}</span></h3><div class="icon-apron-gallery-grid"></div>`;
+        const grid = section.querySelector('.icon-apron-gallery-grid');
+
+        categoryIcons.forEach((iconName) => {
+          const icon = iconName.slice(3);
+          const coloredIcons = new Set([
+            'davinci-prime-dark', 'davinci-prime-light', 'error-colored',
+            'info-colored', 'success-colored', 'warning-colored',
+          ]);
+          const card = document.createElement('div');
+          card.className = 'icon-apron-gallery-card';
+          card.innerHTML = `
+          <span class="icon-apron-glyph${coloredIcons.has(icon) ? ' icon-apron-glyph--colored' : ''}" aria-hidden="true"><img src="/assets/icons/icon-apron/${icon}.svg" alt="" loading="lazy" /></span>
+          <code>${iconName}</code>
+          <span class="icon-apron-actions">
+            <button type="button" class="icon-apron-action icon-apron-copy" aria-label="复制 ${iconName} 的 React 代码" title="复制 React 代码">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.5 2.5h-2a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="6.5" y="1.5" width="7" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>复制代码</span>
+            </button>
+            <a class="icon-apron-action icon-apron-download" href="/assets/icons/icon-apron/${icon}.svg" download="${iconName}.svg" aria-label="下载 ${iconName} SVG" title="下载 SVG">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>下载 SVG</span>
+            </a>
+          </span>`;
+
+          const glyph = card.querySelector<HTMLElement>('.icon-apron-glyph');
+          const image = glyph?.querySelector('img');
+          image?.addEventListener('error', () => {
+            if (!glyph) return;
+            glyph.innerHTML = `<span class="icon-apron ${iconName}"></span>`;
+          }, { once: true });
+
+        const button = card.querySelector<HTMLButtonElement>('.icon-apron-copy');
+        button?.addEventListener('click', async () => {
+          const code = `<IconApron name="${iconName}" />`;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.classList.add('copied');
+            button.setAttribute('aria-label', `已复制 ${iconName}`);
+            window.setTimeout(() => {
+              button.classList.remove('copied');
+              button.setAttribute('aria-label', `复制 ${iconName} 的 React 代码`);
+            }, 1600);
+          } catch (error) {
+            console.error('Failed to copy icon usage:', error);
+          }
+        });
+
+          grid?.appendChild(card);
+        });
+        gallery.appendChild(section);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-set-time-icon="true"]').forEach((demo) => {
+      const hourHand = demo.querySelector<SVGLineElement>('[data-hour-hand]');
+      const minuteHand = demo.querySelector<SVGLineElement>('[data-minute-hand]');
+      const label = demo.querySelector<HTMLElement>('[data-time-label]');
+      if (!hourHand || !minuteHand || !label) return;
+
+      const updateTime = () => {
+        const now = new Date();
+        const minutes = now.getMinutes();
+        const hourAngle = ((now.getHours() % 12) + minutes / 60) * 30;
+        const minuteAngle = minutes * 6;
+        hourHand.setAttribute('transform', `rotate(${hourAngle} 15 15)`);
+        minuteHand.setAttribute('transform', `rotate(${minuteAngle} 15 15)`);
+        label.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      };
+
+      updateTime();
+      iconTimers.push(window.setInterval(updateTime, 30_000));
+
+      const copyButton = demo.querySelector<HTMLButtonElement>('.icon-apron-copy');
+      copyButton?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('<IconApron name="ap-set-time" time={new Date()} />');
+          copyButton.classList.add('copied');
+          const label = copyButton.querySelector('span');
+          if (label) label.textContent = '已复制';
+          window.setTimeout(() => {
+            copyButton.classList.remove('copied');
+            if (label) label.textContent = '复制代码';
+          }, 1600);
+        } catch (error) {
+          console.error('Failed to copy set-time usage:', error);
+        }
+      });
+    });
+
+    return () => iconTimers.forEach((timer) => window.clearInterval(timer));
   }, [content]);
 
   // Process :::demo blocks

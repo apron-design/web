@@ -1,0 +1,33 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@keyframes ap-spinning-pulse {
+  0%, 70%, 100% { transform: scale(0.45); opacity: 0.45; }
+  25% { transform: scale(1); opacity: 1; }
+}
+.ap-spinning-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ap-spinning-pulse 0.96s ease-in-out infinite;
+}
+.ap-spinning-dot:nth-child(2) { animation-delay: 0.12s; }
+.ap-spinning-dot:nth-child(3) { animation-delay: 0.24s; }
+.ap-spinning-dot:nth-child(4) { animation-delay: 0.36s; }
+.ap-spinning-dot:nth-child(5) { animation-delay: 0.48s; }
+.ap-spinning-dot:nth-child(6) { animation-delay: 0.60s; }
+.ap-spinning-dot:nth-child(7) { animation-delay: 0.72s; }
+.ap-spinning-dot:nth-child(8) { animation-delay: 0.84s; }
+@media (prefers-reduced-motion: reduce) {
+  .ap-spinning-dot { animation: none; opacity: 1; transform: none; }
+}
+</style>
+<g fill="currentColor">
+  <circle class="ap-spinning-dot" cx="15" cy="4.5" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="23.5" cy="8" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="27" cy="16" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="23.5" cy="24" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="15" cy="27" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="6.5" cy="24" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="3" cy="16" r="3.5"/>
+  <circle class="ap-spinning-dot" cx="6.5" cy="8" r="3.5"/>
+</g>
+</svg>
