@@ -1,6 +1,14 @@
 # 更新日志
 
 ## Release
+### Version 27.0.1
+2026.12.19
+> 涉及：React
+
+* Select 新增可筛选能力，可通过输入 label 或 value 快速定位选项，并支持上下键高亮、回车选择；优化中文输入法组合输入时空格键导致下拉状态重置的问题；
+* Form 浮动标签适配带前缀的 Input，并新增 Select 前缀组合输入示例；
+* 更新 Card、Collapse、Popover、Alert、Modal、Switch 与 Steps 的样式和交互细节。
+
 ### Version 27.0.0
 2026.12.1
 > 涉及：React | Vue Next | Flutter

@@ -35,6 +35,35 @@ export default function BasicSelect() {
 ```
 :::
 
+### 可筛选
+
+选项较多时可开启 `filterable`。展开后输入选项的 label 或 value 即可筛选（不区分大小写）；使用 ↑/↓ 移动高亮项，按 Enter 选择。禁用项会自动跳过。
+:::demo
+```jsx
+import { Select } from '@apron-design/react';
+
+export default function FilterableSelect() {
+  const options = [
+    { label: '中国', value: '+86' },
+    { label: '美国', value: '+1' },
+    { label: '英国', value: '+44' },
+    { label: '日本', value: '+81' },
+    { label: '韩国', value: '+82' },
+  ];
+
+  return (
+    <div style={{ width: '400px' }}>
+      <Select
+        filterable
+        options={options}
+        placeholder="输入国家名称或区号"
+      />
+    </div>
+  );
+}
+```
+:::
+
 ### 不同状态
 
 选择器支持多种状态：正常、选中/聚焦、加载中、禁用。
@@ -430,6 +459,7 @@ export default function ControlledModeSelect() {
 | disabled | 是否禁用 | boolean | `false` |
 | loading | 是否加载中 | boolean | `false` |
 | inflow | 是否使用 inflow 模式（撑开容器） | boolean | `false` |
+| filterable | 是否允许输入关键词筛选 label 或 value | boolean | `false` |
 | onChange | 选中值改变时的回调 | `(value: string \| number, option: SelectOption) => void` | - |
 | className | 自定义类名 | string | - |
 | onOpenChange | 下拉框展开/收起回调 | `(open: boolean) => void` | - |

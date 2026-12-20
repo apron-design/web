@@ -140,6 +140,28 @@ export default () => (
 ```
 :::
 
+### 带前缀的浮动标签
+
+Input 带有前缀时，未浮动的标签会对齐到真正的输入区域；聚焦或输入后，标签仍会浮动到输入框上方。
+:::demo
+```jsx
+import { Form, FormItem, Input } from '@apron-design/react';
+
+export default () => (
+  <div style={{ width: '400px' }}>
+    <Form floatingLabel>
+      <FormItem name="price" label="价格">
+        <Input prepend="$" />
+      </FormItem>
+      <FormItem name="website" label="网站">
+        <Input prepend="https://" />
+      </FormItem>
+    </Form>
+  </div>
+);
+```
+:::
+
 ### 表单验证
 
 支持多种验证规则，包括必填、长度、正则表达式、邮箱、URL等。

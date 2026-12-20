@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "27.0.0",
+  "version": "27.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev -p 1117",
@@ -16,6 +16,7 @@
     "@code-apron/react": "^26.0.0",
     "@code-apron/vue-next": "^26.0.0",
     "@gsap/react": "^2.1.2",
+    "@icon-apron/react": "^27.0.0",
     "@media-apron/react": "27.0.1",
     "@media-apron/vue-next": "^27.0.0",
     "@vue/compiler-sfc": "^3.5.25",
