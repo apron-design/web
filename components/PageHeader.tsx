@@ -15,8 +15,19 @@ interface PageHeaderProps {
 export function PageHeader({ backgrounded }: PageHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [licenseNoticeVisible, setLicenseNoticeVisible] = useState(true);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setLicenseNoticeVisible(window.localStorage.getItem('apron-mitnc-notice-dismissed') !== '1');
+  }, []);
+
+  const dismissLicenseNotice = () => {
+    setLicenseNoticeVisible(false);
+    window.localStorage.setItem('apron-mitnc-notice-dismissed', '1');
+    window.dispatchEvent(new CustomEvent('apron-mitnc-notice-dismissed'));
+  };
 
   useEffect(() => {
     // 如果 backgrounded 是数字，监听滚动事件
@@ -94,6 +105,13 @@ export function PageHeader({ backgrounded }: PageHeaderProps) {
 
   return (
     <header ref={headerRef} className={`page-header ${showBackground ? "page-header--backgrounded" : ""}`}>
+      {licenseNoticeVisible && (
+        <div className="page-header-license-notice" role="status">
+          <span>本项目采用 MIT + NO CLAUDED License 开源。</span>
+          <Link href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">查看协议</Link>
+          <button type="button" onClick={dismissLicenseNotice} aria-label="关闭协议提示">×</button>
+        </div>
+      )}
       <div className="page-header-container">
         <div className="page-header-left">
           <Link href="/" className="page-header-logo">

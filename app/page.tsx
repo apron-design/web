@@ -19,6 +19,16 @@ export default function Home() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [isDark, setIsDark] = useState(false);
   const [isMiniProgramModalOpen, setIsMiniProgramModalOpen] = useState(false);
+  const [showHomeLicenseNotice, setShowHomeLicenseNotice] = useState(false);
+
+  useEffect(() => {
+    const syncLicenseNotice = () => {
+      setShowHomeLicenseNotice(window.localStorage.getItem('apron-mitnc-notice-dismissed') === '1');
+    };
+    syncLicenseNotice();
+    window.addEventListener('apron-mitnc-notice-dismissed', syncLicenseNotice);
+    return () => window.removeEventListener('apron-mitnc-notice-dismissed', syncLicenseNotice);
+  }, []);
 
   useEffect(() => {
     const checkTheme = () => {
@@ -125,6 +135,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {showHomeLicenseNotice && (
+        <div className="mitnc-home-notice" role="note">
+          <div className="mitnc-home-notice-mark">MITNC-1.0</div>
+          <div className="mitnc-home-notice-copy">
+            <strong>本项目采用 MIT + NO CLAUDED License 开源。</strong>
+            <span>开放协作，同时明确保留协议中的 NO CLAUDE 条款。</span>
+          </div>
+          <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">阅读完整协议</a>
+        </div>
+      )}
 
       {/* 第二屏：Who are using 区域 */}
       <section className="who-are-using">
