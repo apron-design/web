@@ -109,7 +109,8 @@ export function PageFooter() {
       {/* 第二块版心 */}
       <div className="page-footer-bottom container">
         <div className="page-footer-copyright">
-          &copy; Copyright Apron Design 2022~{currentYear}. Opensource by MIT.
+          &copy; Copyright Apron Design 2022~{currentYear}. 基于
+          <Link href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">MIT + NO CLAUDED License（MITNC-1.0）</Link> 开源。
         </div>
         <div className="page-footer-icp">
           京ICP备2022031289号

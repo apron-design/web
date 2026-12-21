@@ -30,7 +30,7 @@
     "qr-code",
     "component"
   ],
-  "license": "MIT",
+  "license": "MITNC",
   "publishConfig": {
     "access": "public"
   }
